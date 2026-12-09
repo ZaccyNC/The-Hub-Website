@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | The Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home.css">
+  </head>
+  <body class="hub-page">
+    <header class="site-header scroll-header" id="top">
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+      <a class="brand text-white no-underline" href="index.html">The Hub</a>
+      <nav class="site-nav" id="site-nav">
+        <a class="nav-link font-bold" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="menu.html">Menu / Order</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+      <a class="button button-primary order-button" id="order-button" href="menu.html#cart" aria-label="Your Order, 0 items">
+        <i data-lucide="shopping-cart" class="block h-5 w-5 sm:hidden" aria-hidden="true"></i>
+        <span class="hidden sm:inline">Your Order</span>
+        <span class="order-item-count" id="header-cart-count" aria-hidden="true" hidden>0</span>
+      </a>
+    </header>
+    <main>
+      <section class="flex flex-col gap-8 px-6 py-10 lg:flex-row lg:items-center lg:gap-12 lg:px-20 lg:py-14">
+        <div class="flex flex-col items-start gap-6 lg:w-[520px] lg:shrink-0">
+          <p class="eyebrow">Welcome to The Hub</p>
+          <h1 class="text-4xl font-bold leading-[1.1] text-[#404041] md:text-[54px]">
+            Good food.<br>
+            A place to gather.
+          </h1>
+          <p class="text-lg leading-[1.6]">Get to know The Hub. Explore the menu, build an order, or find an option for your next gathering.</p>
+          <div class="flex flex-wrap gap-3">
+            <a class="button button-primary" href="menu.html">Explore menu / Order →</a>
+          </div>
+          <p>
+            Looking for us?
+            <a class="text-link" href="contact.html">Contact / Visit →</a>
+          </p>
+        </div>
+        <div class="relative h-72 w-full overflow-hidden border border-[#a6a1c1] bg-[#f5f5f5] lg:h-[360px] lg:flex-1" role="img" aria-label="Photos of The Hub dining area and snack section">
+          <img class="absolute inset-0 h-full w-full object-cover motion-safe:[animation:hero-image-cycle_10s_infinite]" src="images/The-Hub_Web-v02jpg.jpg" alt="" aria-hidden="true">
+          <img class="absolute inset-0 h-full w-full object-cover motion-safe:[animation:hero-image-cycle_10s_infinite] motion-safe:[animation-delay:-5s] motion-reduce:hidden" src="images/The Hub Snack Section.jpg" alt="" aria-hidden="true">
+        </div>
+      </section>
+
+      <section class="px-6 py-12 lg:px-20">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-[#404041] md:text-3xl">Start with something good</h2>
+          </div>
+          <a class="text-link" href="menu.html">View full menu →</a>
+        </div>
+        <div class="featured-grid grid gap-6 md:grid-cols-3">
+          <article data-category="sandwich" class="menu-card">
+            <div class="menu-item-header">
+              <img class="menu-item-image" src="images/The Hub Burger.jpg" alt="The Hub Burger">
+              <div>
+                <p class="menu-category">SANDWICH</p>
+                <h3 class="font-bold text-[#404041]">The Hub Burger</h3>
+                <p>$6.99</p>
+              </div>
+            </div>
+            <p>Hand-pattied and seasoned to order, served standard with cheese and your choice of toppings.</p>
+            <p class="gallery-caption">Contains wheat and dairy.</p>
+            <a class="button button-secondary w-full" href="menu.html" data-menu-item="The Hub Burger">Order →</a>
+          </article>
+          <article data-category="sandwich" class="menu-card">
+            <div class="menu-item-header">
+              <img class="menu-item-image" src="images/Grilled Chicken Sandwich.jpg" alt="Grilled Chicken Sandwich">
+              <div>
+                <p class="menu-category">SANDWICH</p>
+                <h3 class="font-bold text-[#404041]">Grilled Chicken Sandwich</h3>
+                <p>$5.99</p>
+              </div>
+            </div>
+            <p>Smoky grilled chicken thigh layered with fresh vegetables on a toasted bun.</p>
+            <p class="gallery-caption">Contains wheat.</p>
+            <a class="button button-secondary w-full" href="menu.html" data-menu-item="Grilled Chicken Sandwich">Order →</a>
+          </article>
+          <article data-category="entree" class="menu-card">
+            <div class="menu-item-header">
+              <img class="menu-item-image" src="images/The Hub Salad.jpg" alt="The Hub Salad">
+              <div>
+                <p class="menu-category">ENTREE</p>
+                <h3 class="font-bold text-[#404041]">The Hub Salad</h3>
+                <p>$8.99</p>
+              </div>
+            </div>
+            <p>Crisp greens topped with fajita-seasoned chicken and shredded cheddar, served with house-made ranch.</p>
+            <p class="gallery-caption">Contains dairy. Ask staff about allergen accommodations.</p>
+            <a class="button button-secondary w-full" href="menu.html" data-menu-item="The Hub Salad">Order →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="flex flex-wrap items-center justify-between gap-6 bg-[#f5f5f5] px-6 py-9 lg:px-20">
+        <div>
+          <h2 class="text-2xl font-bold text-[#404041] md:text-3xl">Make your way to The Hub</h2>
+          <p class="mt-2">333 Murfreesboro Road · <span data-business-hours>Today’s hours vary by day.</span></p>
+        </div>
+        <a class="button button-secondary" href="contact.html">Contact / Visit →</a>
+      </section>
+    </main>
+    <nav class="menu-scroll-buttons" aria-label="Page shortcuts">
+      <a class="menu-scroll-button" id="back-to-top" href="#top" aria-label="Back to top">
+        <i data-lucide="arrow-up" aria-hidden="true"></i>
+      </a>
+      <a class="menu-scroll-button" id="customization-jump" href="#bottom" aria-label="Go to bottom of page">
+        <i data-lucide="arrow-down" aria-hidden="true"></i>
+      </a>
+    </nav>
+    <footer class="page-footer" id="bottom">
+      <div class="footer-column">
+        <p class="brand">The Hub</p>
+        <address class="not-italic">
+          <a class="footer-link" href="https://maps.app.goo.gl/hikrerrUCNYmjLLQ9">333 Murfreesboro Road</a><br>
+          <a class="footer-link" href="tel:+11234567890">123-456-7890</a> · <a class="footer-link" href="mailto:TheHub@TheHub.com">TheHub@TheHub.com</a>
+        </address>
+      </div>
+      <div class="footer-column">
+        <h2 class="font-bold">Explore The Hub</h2>
+        <nav class="flex flex-col gap-2 text-xs">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="menu.html">Menu / Order</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-column">
+        <h2 class="font-bold">Plan your visit</h2>
+        <p><span data-business-hours>Today’s hours vary by day.</span><br>
+          <a class="footer-link" href="contact.html">Contact / Visit →</a>
+        </p>
+      </div>
+    </footer>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/site.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

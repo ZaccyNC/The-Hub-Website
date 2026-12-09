@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu &amp; Ordering | The Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/menu.css">
+  </head>
+  <body class="hub-page">
+    <header class="site-header scroll-header" id="top">
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+      <a class="brand text-white no-underline" href="index.html">The Hub</a>
+      <nav class="site-nav" id="site-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link font-bold" href="menu.html" aria-current="page">Menu / Order</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+      <a class="button button-primary order-button" id="order-button" href="#cart" aria-label="Your Order, 0 items">
+        <i data-lucide="shopping-cart" class="block h-5 w-5 sm:hidden" aria-hidden="true"></i>
+        <span class="hidden sm:inline">Your Order</span>
+        <span class="order-item-count" id="header-cart-count" aria-hidden="true" hidden>0</span>
+      </a>
+    </header>
+    <main>
+      <section class="page-heading">
+        <p class="eyebrow">Browse → Customize → Review → Checkout</p>
+        <h1 class="text-4xl font-bold text-[#404041]">Menu &amp; Ordering</h1>
+        <p class="text-base leading-relaxed">Find a dish, make it your own, and review your order.</p>
+      </section>
+
+      <section class="grid items-start gap-8 px-6 pb-12 lg:grid-cols-[minmax(0,1fr)_344px] lg:px-20">
+        <div class="sticky top-[var(--header-visible-height,0px)] z-30 col-span-full grid grid-cols-1 gap-3 bg-white py-3 sm:min-h-16 sm:grid-cols-[minmax(0,1fr)_minmax(200px,0.8fr)] sm:items-center sm:gap-6 sm:py-2">
+          <fieldset class="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-0 sm:col-start-1 sm:row-start-1">
+            <legend class="sr-only">Filter menu</legend>
+            <input type="radio" id="all-items" name="filter-type" value="All" checked class="peer/all sr-only">
+            <label for="all-items" class="cursor-pointer rounded border border-[#a6a1c1] px-4 py-2 peer-checked/all:bg-[#a6a1c1] peer-checked/all:font-bold">All</label>
+            <input type="radio" id="entrees" name="filter-type" value="entree" class="peer/entree sr-only">
+            <label for="entrees" class="cursor-pointer rounded border border-[#a6a1c1] px-4 py-2 peer-checked/entree:bg-[#a6a1c1] peer-checked/entree:font-bold">Entrées</label>
+            <input type="radio" id="sides" name="filter-type" value="side" class="peer/side sr-only">
+            <label for="sides" class="cursor-pointer rounded border border-[#a6a1c1] px-4 py-2 peer-checked/side:bg-[#a6a1c1] peer-checked/side:font-bold">Sides</label>
+            <input type="radio" id="sandwiches" name="filter-type" value="sandwich" class="peer/sandwich sr-only">
+            <label for="sandwiches" class="cursor-pointer rounded border border-[#a6a1c1] px-4 py-2 peer-checked/sandwich:bg-[#a6a1c1] peer-checked/sandwich:font-bold">Sandwiches</label>
+          </fieldset>
+          <form class="flex h-[42px] min-w-0 items-center gap-2.5 rounded border border-[#a6a1c1] px-3 transition-colors focus-within:border-[#532c6d] sm:col-start-2 sm:row-start-1 sm:w-full sm:max-w-[344px] sm:justify-self-end" id="menu-search-form" action="menu.html" method="get">
+            <label for="q" class="sr-only">Search menu</label>
+            <i data-lucide="search" class="h-[18px] w-[18px] shrink-0 text-[#404041]" aria-hidden="true"></i>
+            <input class="menu-search-input w-full min-w-0 appearance-none rounded-none border-0 bg-transparent px-0 py-2 text-[#404041] focus:outline-none" type="search" id="q" name="q" placeholder="Search dishes or ingredients…">
+            <button class="grid h-6 w-6 flex-none cursor-pointer place-items-center border-0 bg-transparent p-0 text-[#404041] hover:text-[#532c6d]" id="clear-menu-search" type="button" aria-label="Clear search" hidden>
+              <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+        <div class="flex min-w-0 flex-col gap-6">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <h2 class="text-2xl font-bold text-[#404041]">Menu</h2>
+            <p id="menu-count">13 items · V vegetarian / VG vegan</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3" id="menu-grid">
+            <article data-category="entree" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/The Hub Salad.jpg" alt="The Hub Salad">
+                <div>
+                  <p class="menu-category">ENTREE</p>
+                  <h3 class="font-bold text-[#404041]">The Hub Salad</h3>
+                  <p>$8.99</p>
+                </div>
+              </div>
+              <p>Crisp greens topped with fajita-seasoned chicken and shredded cheddar, served with house-made ranch.</p>
+              <p class="gallery-caption">Contains dairy. Ask staff about allergen accommodations.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="entree" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Fried Chicken Tenders.jpg" alt="Fried Chicken Tenders">
+                <div>
+                  <p class="menu-category">ENTREE</p>
+                  <h3 class="font-bold text-[#404041]">Fried Chicken Tenders</h3>
+                  <p>$6.49</p>
+                </div>
+              </div>
+              <p>Golden, crispy chicken tenders paired with house-made ranch or signature Hub Sauce.</p>
+              <p class="gallery-caption">Contains wheat and dairy. Ask about sauce options.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="entree" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Chicken Quesadilla.jpg" alt="Chicken Quesadilla">
+                <div>
+                  <p class="menu-category">ENTREE</p>
+                  <h3 class="font-bold text-[#404041]">Chicken Quesadilla</h3>
+                  <p>$6.19</p>
+                </div>
+              </div>
+              <p>Warm tortilla folded with fajita-seasoned chicken and melted Monterey Jack cheese.</p>
+              <p class="gallery-caption">Contains wheat and dairy.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="entree" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Grilled Chicken Thigh.jpg" alt="Grilled Chicken Thigh">
+                <div>
+                  <p class="menu-category">ENTREE</p>
+                  <h3 class="font-bold text-[#404041]">Grilled Chicken Thigh</h3>
+                  <p>$3.99</p>
+                </div>
+              </div>
+              <p>Juicy, grill-seared chicken thigh with classic seasoning and a smoky finish.</p>
+              <p class="gallery-caption">Ask staff about seasoning and cross-contact.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize → </a>
+            </article>
+            <article data-category="side" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Onion Rings.jpg" alt="Onion Rings">
+                <div>
+                  <p class="menu-category">SIDE</p>
+                  <h3 class="font-bold text-[#404041]">Onion Rings</h3>
+                  <p>$4.99</p>
+                </div>
+              </div>
+              <p>Crispy, golden-battered Vidalia onions that pair with sweet and spicy Hub Sauce.</p>
+              <p class="gallery-caption">Contains wheat.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="side" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Cheese Sticks.jpg" alt="Cheese Sticks">
+                <div>
+                  <p class="menu-category">SIDE</p>
+                  <h3 class="font-bold text-[#404041]">Cheese Sticks</h3>
+                  <p>$4.99</p>
+                </div>
+              </div>
+              <p>Breaded mozzarella fried until melty and served with warm marinara for dipping.</p>
+              <p class="gallery-caption">Contains wheat and dairy.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="side" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Sweet Potato Fries.jpg" alt="Sweet Potato Fries">
+                <div>
+                  <p class="menu-category">SIDE · VG</p>
+                  <h3 class="font-bold text-[#404041]">Sweet Potato Fries</h3>
+                  <p>$3.99</p>
+                </div>
+              </div>
+              <p>A fan favorite: crispy sweet potato fries caramelized to perfection.</p>
+              <p class="gallery-caption">Prepared with potential cross-contact; ask staff for details.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="side" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Hub Fries.jpg" alt="Hub Fries">
+                <div>
+                  <p class="menu-category">SIDE · VG</p>
+                  <h3 class="font-bold text-[#404041]">Hub Fries</h3>
+                  <p>$3.49</p>
+                </div>
+              </div>
+              <p>Classic, crispy golden fries served alongside house-made ranch.</p>
+              <p class="gallery-caption">Prepared with potential cross-contact; ask about allergen accommodations.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="side" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Green Beans.jpg" alt="Green Beans">
+                <div>
+                  <p class="menu-category">SIDE · V</p>
+                  <h3 class="font-bold text-[#404041]">Green Beans</h3>
+                  <p>$2.49</p>
+                </div>
+              </div>
+              <p>Tender green beans sautéed with butter and garlic.</p>
+              <p class="gallery-caption">Contains dairy.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="sandwich" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/The Hub Burger.jpg" alt="The Hub Burger">
+                <div>
+                  <p class="menu-category">SANDWICH</p>
+                  <h3 class="font-bold text-[#404041]">The Hub Burger</h3>
+                  <p>$6.99</p>
+                </div>
+              </div>
+              <p>Hand-pattied and seasoned to order, served standard with cheese and your choice of toppings.</p>
+              <p class="gallery-caption">Contains wheat and dairy.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="sandwich" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Grilled Chicken Sandwich.jpg" alt="Grilled Chicken Sandwich">
+                <div>
+                  <p class="menu-category">SANDWICH</p>
+                  <h3 class="font-bold text-[#404041]">Grilled Chicken Sandwich</h3>
+                  <p>$5.99</p>
+                </div>
+              </div>
+              <p>Smoky grilled chicken thigh layered with fresh vegetables on a toasted bun.</p>
+              <p class="gallery-caption">Contains wheat.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="sandwich" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Fried Chicken Sandwich.jpg" alt="Fried Chicken Sandwich">
+                <div>
+                  <p class="menu-category">SANDWICH</p>
+                  <h3 class="font-bold text-[#404041]">Fried Chicken Sandwich</h3>
+                  <p>$5.99</p>
+                </div>
+              </div>
+              <p>Crispy, golden-fried chicken breast on a toasted bun with your choice of toppings and sauces.</p>
+              <p class="gallery-caption">Contains wheat and dairy. Ask about sauce options.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+            <article data-category="sandwich" class="menu-card">
+              <div class="menu-item-header">
+                <img class="menu-item-image" src="images/Grilled Cheese.jpg" alt="Grilled Cheese">
+                <div>
+                  <p class="menu-category">SANDWICH · V</p>
+                  <h3 class="font-bold text-[#404041]">Grilled Cheese</h3>
+                  <p>$3.99</p>
+                </div>
+              </div>
+              <p>Melty cheese toasted between golden, buttery bread for a classic comfort staple.</p>
+              <p class="gallery-caption">Contains wheat and dairy.</p>
+              <a class="button button-secondary w-full" href="#customize">Customize →</a>
+            </article>
+          </div>
+          <p id="no-menu-results" class="hidden border border-[#a6a1c1] p-5">No menu items match your search.</p>
+
+          <form class="customize-form scroll-mt-4" id="customize" action="menu.html#cart" method="get">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p class="eyebrow">Customization</p>
+                <h2 class="text-xl font-bold">Choose an item to customize</h2>
+              </div>
+              <p>Select Customize on a menu card to begin.</p>
+            </div>
+            <div class="form-grid" id="customization-options">
+              <p class="gallery-caption">Choose Customize on any menu item to see its options.</p>
+            </div>
+            <div class="field">
+              <label for="note" class="font-bold">Special instructions (optional)</label>
+              <input class="control" type="text" id="note" name="note" placeholder="Add a preparation note…" disabled>
+            </div>
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <label for="qty" class="font-bold">Qty <span class="text-red-600">*</span></label>
+                <input class="w-20 rounded border border-[#a6a1c1] px-3 py-2" type="number" id="qty" name="qty" value="1" min="1" required disabled>
+              </div>
+              <button class="button button-primary cursor-pointer" id="add-to-order" type="submit" disabled>Choose an item first</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="scroll-mt-6 lg:sticky lg:top-[176px] lg:z-20 lg:w-[344px] lg:self-start lg:max-h-[calc(100vh-200px)]" id="cart">
+          <div class="cart-card lg:max-h-[calc(100vh-200px)] lg:overflow-y-auto">
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="text-xl font-bold">Your order</h2>
+              <p id="cart-count">0 items</p>
+            </div>
+            <p class="text-xs leading-relaxed">Pickup at The Hub<br>Choose a pickup time at checkout.</p>
+            <div class="border-t border-[#a6a1c1] pt-4" id="cart-item"></div>
+            <div class="cart-summary" id="cart-totals">
+              <div class="flex justify-between gap-3" id="cart-subtotal-tax">
+                <span>Subtotal / Tax</span>
+                <span>$0.00 / $0.00</span>
+              </div>
+              <div class="flex justify-between gap-3 text-lg font-bold" id="cart-total">
+                <span>Total</span>
+                <span>$0.00</span>
+              </div>
+            </div>
+            <a class="button button-primary w-full" href="checkout.html">Continue to checkout →</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <nav class="menu-scroll-buttons" aria-label="Page shortcuts">
+      <a class="menu-scroll-button" id="back-to-top" href="#top" aria-label="Back to top">
+        <i data-lucide="arrow-up" aria-hidden="true"></i>
+      </a>
+      <a class="menu-scroll-button" id="customization-jump" href="#customize" aria-label="Jump to the customization section">
+        <i data-lucide="arrow-down" aria-hidden="true"></i>
+      </a>
+    </nav>
+    <footer class="page-footer">
+      <div class="footer-column">
+        <p class="brand">The Hub</p>
+        <address class="not-italic">
+          <a class="footer-link" href="https://maps.app.goo.gl/hikrerrUCNYmjLLQ9">333 Murfreesboro Road</a><br>
+          <a class="footer-link" href="tel:+11234567890">123-456-7890</a> · <a class="footer-link" href="mailto:TheHub@TheHub.com">TheHub@TheHub.com</a>
+        </address>
+      </div>
+      <div class="footer-column">
+        <h2 class="font-bold">Explore The Hub</h2>
+        <nav class="flex flex-col gap-2 text-xs">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="menu.html">Menu / Order</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-column">
+        <h2 class="font-bold">Plan your visit</h2>
+        <p>
+          <span data-business-hours>Today’s hours vary by day.</span><br>
+          <a class="footer-link" href="contact.html">Contact / Visit →</a>
+        </p>
+      </div>
+    </footer>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/site.js"></script>
+    <script src="js/menu.js"></script>
+  </body>
+</html>

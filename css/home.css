@@ -1,0 +1,9 @@
+@keyframes hero-image-cycle {
+  0%, 45%, 100% {
+    opacity: 1;
+  }
+
+  50%, 95% {
+    opacity: 0;
+  }
+}

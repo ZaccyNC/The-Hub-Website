@@ -1,0 +1,14 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor and local workspace settings
+.vscode/
+.idea/
+
+# Temporary and log files
+*.log
+*.tmp
+
+# Python local server cache
+__pycache__/
